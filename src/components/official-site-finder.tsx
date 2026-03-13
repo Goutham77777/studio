@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useFormState } from 'react-dom';
+import { useEffect, useActionState } from 'react';
 import { handleOfficialSiteFinder } from '@/app/actions';
 import type { SiteFinderState } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
@@ -17,7 +16,7 @@ const initialState: SiteFinderState = {
 };
 
 export default function OfficialSiteFinder() {
-  const [state, formAction] = useFormState(handleOfficialSiteFinder, initialState);
+  const [state, formAction] = useActionState(handleOfficialSiteFinder, initialState);
   const { toast } = useToast();
 
   useEffect(() => {

@@ -1,12 +1,10 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useFormState } from 'react-dom';
+import { useEffect, useActionState } from 'react';
 import { handlePhishingAnalysis } from '@/app/actions';
 import type { PhishingAnalysisState } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
 import { Search } from 'lucide-react';
 import { SubmitButton } from '@/components/submit-button';
 import RiskCard from './risk-card';
@@ -18,7 +16,7 @@ const initialState: PhishingAnalysisState = {
 };
 
 export default function PhishingAnalysis() {
-  const [state, formAction] = useFormState(handlePhishingAnalysis, initialState);
+  const [state, formAction] = useActionState(handlePhishingAnalysis, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
