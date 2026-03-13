@@ -6,7 +6,7 @@ export default function Header() {
       <div className="container mx-auto flex items-center gap-3 h-16 px-4">
         <Shield className="w-7 h-7 text-primary" />
         <h1 className="text-xl font-bold font-headline">
-          SafeGuard AI
+          Fake URL Detection
         </h1>
       </div>
     </header>

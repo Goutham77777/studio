@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'SafeGuard AI',
+  title: 'Fake URL Detection',
   description: 'Real-time phishing detection and official site verification.',
 };
 

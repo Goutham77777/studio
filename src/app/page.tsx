@@ -13,7 +13,7 @@ export default function Home() {
         <OfficialSiteFinder />
       </main>
       <footer className="text-center p-6 text-muted-foreground text-sm">
-        <p>Powered by Google Gemini. © 2024 SafeGuard AI. All rights reserved.</p>
+        <p>Powered by Google Gemini. © 2024 Fake URL Detection. All rights reserved.</p>
       </footer>
     </div>
   );
