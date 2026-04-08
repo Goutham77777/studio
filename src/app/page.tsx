@@ -7,7 +7,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Header />
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 py-8 md:py-16">
-        <div className="grid md:grid-cols-2 gap-16 items-start">
+        <div className="flex flex-col gap-16">
           <PhishingAnalysis />
           <OfficialSiteFinder />
         </div>
