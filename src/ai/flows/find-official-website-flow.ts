@@ -55,18 +55,21 @@ const findOfficialWebsitePrompt = ai.definePrompt({
   name: 'findOfficialWebsitePrompt',
   input: {schema: FindOfficialWebsiteInputSchema},
   output: {schema: FindOfficialWebsiteOutputSchema},
-  prompt: `You are an expert in identifying and verifying official websites for brands and services.
-Given a brand or service name, your task is to find its most likely official website URL, provide a confidence score (0-100) for your identification, and explain your reasoning.
+  prompt: `You are an expert web-search analyst. Your task is to find the official website for a given brand or service name.
 
-Consider factors like:
-- The domain name's relevance to the brand name.
-- The use of secure connections (HTTPS).
-- Common top-level domains (.com, .org, .net, country-specific ones).
-- Avoiding unofficial sources or redirects.
+Analyze the brand name: {{{brandName}}}
 
-Brand or Service Name: {{{brandName}}}
+You must identify the most likely official website URL.
+Provide a confidence score between 0 and 100 for your finding.
+Provide a brief explanation of how you verified the website.
 
-Please provide the official website, a confidence score, and a brief explanation in the specified JSON format.`,
+Consider these factors:
+- Domain name relevance
+- HTTPS usage
+- Common TLDs like .com, .org
+- Avoiding unofficial sites, blogs, or social media pages.
+
+Your final answer must be a single JSON object matching the required output format.`,
 });
 
 const findOfficialWebsiteFlow = ai.defineFlow(
