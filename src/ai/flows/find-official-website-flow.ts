@@ -55,21 +55,34 @@ const findOfficialWebsitePrompt = ai.definePrompt({
   name: 'findOfficialWebsitePrompt',
   input: {schema: FindOfficialWebsiteInputSchema},
   output: {schema: FindOfficialWebsiteOutputSchema},
-  prompt: `You are an expert web-search analyst. Your task is to find the official website for a given brand or service name.
+  prompt: `You are an expert web-search analyst. Your task is to find the official website for a given brand or service name and return it as a JSON object.
 
 Analyze the brand name: {{{brandName}}}
 
-You must identify the most likely official website URL.
-Provide a confidence score between 0 and 100 for your finding.
-Provide a brief explanation of how you verified the website.
+Your response MUST be a valid JSON object. Do not include any text outside of the JSON object.
 
-Consider these factors:
-- Domain name relevance
-- HTTPS usage
-- Common TLDs like .com, .org
-- Avoiding unofficial sites, blogs, or social media pages.
+The JSON object must have the following structure:
+{
+  "officialWebsite": "<The verified official website URL>",
+  "confidenceScore": <A number between 0 and 100>,
+  "explanation": "<A brief explanation of how you verified the website>"
+}
 
-Your final answer must be a single JSON object matching the required output format.`,
+Consider these factors when determining the official website:
+- Domain name relevance (e.g., brandname.com)
+- Use of HTTPS
+- Official-looking content and branding
+- Presence on official social media profiles or Wikipedia
+- Avoidance of unofficial fan sites, blogs, or review sites.
+
+Example for brandName "Next.js":
+{
+  "officialWebsite": "https://nextjs.org",
+  "confidenceScore": 100,
+  "explanation": "The domain nextjs.org is the widely recognized and official domain for the Next.js framework, linked from Vercel's main site and official documentation."
+}
+
+Now, provide the JSON object for the brand name provided.`,
 });
 
 const findOfficialWebsiteFlow = ai.defineFlow(
