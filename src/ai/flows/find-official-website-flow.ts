@@ -55,34 +55,22 @@ const findOfficialWebsitePrompt = ai.definePrompt({
   name: 'findOfficialWebsitePrompt',
   input: {schema: FindOfficialWebsiteInputSchema},
   output: {schema: FindOfficialWebsiteOutputSchema},
-  prompt: `You are an expert web-search analyst. Your task is to find the official website for a given brand or service name and return it as a JSON object.
+  prompt: `You are an expert web-search analyst. Your task is to find the official website for a given brand or service name.
 
-Analyze the brand name: {{{brandName}}}
+Brand Name: {{{brandName}}}
 
-Your response MUST be a valid JSON object. Do not include any text outside of the JSON object.
+1.  **Identify:** Find the most likely official website URL. Consider factors like domain relevance (e.g., brandname.com), HTTPS usage, and official branding. Avoid unofficial fan sites, blogs, or review sites.
+2.  **Verify:** Briefly explain how you verified the website is official (e.g., linked from official social media, Wikipedia, or a parent company site).
+3.  **Confidence Score:** Provide a confidence score (0-100) for your identification.
 
-The JSON object must have the following structure:
-{
-  "officialWebsite": "<The verified official website URL>",
-  "confidenceScore": <A number between 0 and 100>,
-  "explanation": "<A brief explanation of how you verified the website>"
-}
+Your final output MUST be a single, valid JSON object and nothing else. Do not include any introductory text or explanation outside of the JSON. The JSON object must conform to the following structure, using the example as a guide:
 
-Consider these factors when determining the official website:
-- Domain name relevance (e.g., brandname.com)
-- Use of HTTPS
-- Official-looking content and branding
-- Presence on official social media profiles or Wikipedia
-- Avoidance of unofficial fan sites, blogs, or review sites.
-
-Example for brandName "Next.js":
+Example:
 {
   "officialWebsite": "https://nextjs.org",
   "confidenceScore": 100,
   "explanation": "The domain nextjs.org is the widely recognized and official domain for the Next.js framework, linked from Vercel's main site and official documentation."
-}
-
-Now, provide the JSON object for the brand name provided.`,
+}`,
 });
 
 const findOfficialWebsiteFlow = ai.defineFlow(

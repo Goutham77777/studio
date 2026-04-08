@@ -47,21 +47,22 @@ const prompt = ai.definePrompt({
   name: 'phishingUrlExplanationPrompt',
   input: {schema: AnalyzePhishingUrlExplanationInputSchema},
   output: {schema: AnalyzePhishingUrlExplanationOutputSchema},
-  prompt: `You are an expert cybersecurity analyst specialized in identifying phishing threats. Your task is to analyze a given URL and return a JSON object with your analysis.
+  prompt: `You are an expert cybersecurity analyst. Your task is to analyze the URL provided below and classify it based on its phishing risk.
 
-Analyze the URL: {{{url}}}
+URL to analyze: {{{url}}}
 
-Your response MUST be a valid JSON object. Do not include any text outside of the JSON object.
+1.  **Classify the URL:** Determine if it is 'Safe', 'Suspicious', or 'Malicious'.
+2.  **Confidence Score:** Provide a confidence percentage (0-100) for your classification.
+3.  **Explanation:** Concisely explain the reasoning for your classification, highlighting specific risk factors found (e.g., suspicious subdomains, non-standard TLDs, known malicious patterns).
+4.  **Advice:** Provide a list of clear, actionable advice for the user.
 
-The JSON object must have the following structure:
+Your final output MUST be a single, valid JSON object and nothing else. The JSON object must conform to the following structure:
 {
   "classification": "<'Safe', 'Suspicious', or 'Malicious'>",
   "confidence": <A number between 0 and 100>,
   "explanation": "<A concise explanation of the classification>",
   "advice": ["<Actionable advice point 1>", "<Actionable advice point 2>"]
-}
-
-Based on your analysis, classify the URL. Provide a confidence percentage for your classification. Explain *why* it received that classification, detailing any specific risk factors. Finally, offer clear, actionable advice as a list of strings.`,
+}`,
 });
 
 const analyzePhishingUrlExplanationFlow = ai.defineFlow(
